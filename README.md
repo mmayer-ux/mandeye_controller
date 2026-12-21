@@ -67,7 +67,7 @@ sudo nano /etc/dhcpcd.conf
 And add in the end:
 ```
 interface eth0
-static ip_address=192.168.2.3/24
+static ip_address=192.168.2.2/24
 static routers=0.0.0.0    
 ```
 
@@ -75,7 +75,7 @@ static routers=0.0.0.0
 
 ```bash
 sudo nmcli connection add type ethernet ifname eth0 con-name static-eth0 \
-  ipv4.addresses 192.168.2.3/24 \
+  ipv4.addresses 192.168.2.2/24 \
   ipv4.gateway 0.0.0.0 \
   ipv4.method manual 
 ```
@@ -186,7 +186,7 @@ tail -f /var/log/syslog
 ```bash
 cd mandeye_controller
 mkdir -p build && cd build
-cmake .. -DCMAKE_BUILD_TYPE=Release -DMANDEYE_HARDWARE_HEADER=mandeye-standard-rpi4.h
+cmake .. -DCMAKE_BUILD_TYPE=Release -DMANDEYE_HARDWARE_HEADER=mandeye-standard-rpi5.h
 make -j1 # -j4 can be used for 8 Gb version
 sudo make install 
 ```
@@ -199,7 +199,7 @@ It can help with deployment on small 1Gb devices.
 ```bash
 cd mandeye_controller
 mkdir -p build && cd build
-cmake .. -DCMAKE_BUILD_TYPE=Release -DMANDEYE_HARDWARE_HEADER=mandeye-standard-rpi4.h
+cmake .. -DCMAKE_BUILD_TYPE=Release -DMANDEYE_HARDWARE_HEADER=mandeye-standard-rpi5.h
 make -j1 # -j4 can be used for 8 Gb version
 sudo make package
 ```
