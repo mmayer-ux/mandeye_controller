@@ -58,7 +58,7 @@ constexpr const char* mandeyeHarwareType()
 constexpr const char* GetGPIOChip()
 {
 	//for raspberry pi 5
-	return "/dev/gpiochip4";
+	return "/dev/gpiochip15";
 }
 
 inline void ReportState([[maybe_unused]] const mandeye::States state) { }
