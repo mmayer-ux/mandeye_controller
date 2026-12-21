@@ -25,7 +25,7 @@
 #include <chrono>
 #include <tracy/Tracy.hpp>
 
-#define MANDEYE_LIVOX_LISTEN_IP "192.168.1.5"
+#define MANDEYE_LIVOX_LISTEN_IP "192.168.2.2"
 #define MANDEYE_LIDAR_SKD "LIVOX_SDK2"
 #define MANDEYE_REPO "/media/usb/"
 #define MANDEYE_GPIO_SIM false
