@@ -56,7 +56,7 @@ The software can run other distros (e.g. Ubuntu), but it is not tested and maint
 ```bash
 sudo apt-get update
 sudo apt-get upgrade
-sudo apt-get install build-essential cmake git rapidjson-dev debhelper build-essential ntfs-3g libserial-dev libgpiod-dev libzmq3-dev libpistache-dev libcamera-dev linuxptp debhelper libopencv-dev pps-tools ppsh nlohmann-json3-dev
+sudo apt-get install build-essential cmake git rapidjson-dev debhelper build-essential ntfs-3g libserial-dev libgpiod-dev libzmq3-dev libpistache-dev libcamera-dev linuxptp debhelper libopencv-dev pps-tools ppsh nlohmann-json3-dev libboost-all-dev
 ```
 
 ## Static IP for eth0
@@ -67,7 +67,7 @@ sudo nano /etc/dhcpcd.conf
 And add in the end:
 ```
 interface eth0
-static ip_address=192.168.1.5/24
+static ip_address=192.168.2.3/24
 static routers=0.0.0.0    
 ```
 
@@ -75,7 +75,7 @@ static routers=0.0.0.0
 
 ```bash
 sudo nmcli connection add type ethernet ifname eth0 con-name static-eth0 \
-  ipv4.addresses 192.168.1.5/24 \
+  ipv4.addresses 192.168.2.3/24 \
   ipv4.gateway 0.0.0.0 \
   ipv4.method manual 
 ```
@@ -118,7 +118,7 @@ cd mandeye_controller
 git submodule init
 git submodule update
 mkdir -p build && cd build
-cmake .. -DCMAKE_BUILD_TYPE=Release -DMANDEYE_HARDWARE_HEADER=mandeye-standard-rpi4.h 
+cmake .. -DCMAKE_BUILD_TYPE=Release -DMANDEYE_HARDWARE_HEADER=mandeye-standard-rpi5.h 
 make -j1 # -j4 can be used for 8 Gb version
 ```
 
