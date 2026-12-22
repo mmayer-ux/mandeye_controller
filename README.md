@@ -101,6 +101,7 @@ Both programs should work correctly, without a need of `sudo`. If not, check if 
 ```bash
 sudo usermod -a -G gpio $USER
 ```
+Disable Automount if using the desktop environment.
 
 ## Set USB mount
 Follow manual for build and configuration of USB mount
