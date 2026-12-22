@@ -2,41 +2,13 @@
 
 This is an open-hardware hand-held scanner, capable of collecting data for [HDMapping](https://github.com/MapsHD/HDMapping).
 
+This specific fork is for a Raspberry Pi 5 with a clean install of Bookworm. This is a WIP. 
+
 # Hardware documementation
 
 ## Supported hardware
 We support the following hardware:
-- Raspbery Pi 4 or 5 without any special hardware (bunch of of-the-shelf components and 3D printed parts)
-- Raspbery Pi 4 Compute module with custom carrier board. The carrier board is not part of this repository and is available on request.
-
-Both version shares the same software, but are different in hardware (e.g. different GPIO layout, some extra features on custom carrier board).
-The target hardware is defined during compilation time.
-If you want to extend this project to different platforms or hardware, please refer to source code available in [hardware](./code) directory.
-
-
-## 3D Model
-
-The source design is available on Onshape, and you can access it [here](https://cad.onshape.com/documents/a6c6019ccb399ad39d830fad/w/0440af658555626c8fea1136/e/e1bf637894052d9247ac984d?renderMode=0&uiState=651c527c78128a19b84b4be1).
-
-The design files for 3D printing are available in the repository's 3mf directory. You can find the file [ScannerAssembly.3mf](./3mf/ScannerAssembly.3mf) containing the models to be printed.
-
-For optimal results, we recommend printing the assembly with PLA. Don't forget to adjust the 3MF file according to your printer specifications. If you need assistance with this, consider including a brief guide or tips on printer adjustments.
-
-![Scanner Assembly](./3mf/ScannerAssembly.png)
-
-Additionally, we recommend printing a protective cap for Livox Mid-360, which you can find in the [LivoxCap.3mf](./3mf/LivoxCap.3mf) file.
-
-![Livox Cap](./3mf/LivoxCap.png)
-
-Feel free to reach out if you have any questions or need further assistance!
-
-## Bill of Materials
-[Click here to BIM](doc/BIM.md)
-
-## Wiring
-
-[Wiring manual](doc/wiring/wiring.md)
-
+- Raspbery Pi 5 without any special hardware (bunch of of-the-shelf components and 3D printed parts)
 
 ## Video guide 
 Time-lapse video guide to build and configure the system.
@@ -49,8 +21,6 @@ Time-lapse video guide to build and configure the system.
 
 # Important notes
 Currently, Raspbian Bookworm is recommended for the system. The system is tested on Raspbian Bookworm. 
-The version v0.5 supported Bullseye, the current main branch supports Bookworm.
-The software can run other distros (e.g. Ubuntu), but it is not tested and maintained.
 
 ## Update system
 ```bash
@@ -95,31 +65,24 @@ Note that, target hardware is defined during compilation time using `-MANDEYE_HA
 The `MANDEYE_HARDWARE_HEADER` is one of the headers in `code/hardware_config`:
 ```bash
 $ ls ./code/hardware_config/mandeye-*.h
-./code/hardware_config/mandeye-pro-cm4-bookworm.h
-./code/hardware_config/mandeye-pro-cm4-bullseye.h
-./code/hardware_config/mandeye-standard-rpi4.h
 ./code/hardware_config/mandeye-standard-rpi5.h
 ...
 ```
 
 | Hardware header            | What is supported                                |
 |----------------------------|--------------------------------------------------|
-| mandeye-standard-rpi4.h    | Raspberry Pi 4                                   |
 | mandeye-standard-rpi5.h    | Raspberry Pi 5                                   |
-| mandeye-pro-cm4-bookworm.h | Raspberry Pi Compute module 4 plus carrier board |
-| mandeye-direct-cm5.h       | Raspberry Pi Compute module 5 plus carrier board |
-|mandeye-pro-cm4-bullseye.h  | Deprecated                                       |
 
 
-The next example shows how to build the app for Raspberry Pi 4 without a custom carrier board at Raspberry Pi 4.
+The next example shows how to build the app for Raspberry Pi 5
 ```
-git clone https://github.com/JanuszBedkowski/mandeye_controller.git
+git clone https://github.com/mmayer-ux/mandeye_controller.git
 cd mandeye_controller
 git submodule init
 git submodule update
 mkdir -p build && cd build
 cmake .. -DCMAKE_BUILD_TYPE=Release -DMANDEYE_HARDWARE_HEADER=mandeye-standard-rpi5.h 
-make -j1 # -j4 can be used for 8 Gb version
+make -j1
 ```
 
 ## Test wiring and hardware
@@ -255,11 +218,6 @@ mandeye_start
 There are optional services that can be started:
 
 ## Fake PPS 
-PPS time synchronization generator using GPIO (to other devices)
-```shell
-sudo systemctl enable mandeye_fake_pps.service
-mandeye_fakepps_start # PPS generator using GPIO
-```
 
 PTP time synchronization generator using eth0 (works only on Raspberry Pi 5):
 ```shell
@@ -267,21 +225,6 @@ sudo systemctl enable mandeye_ptp4l-gm-eth0.service
 sudo systemctl enable mandeye_phc2sys-gm-eth0.service 
 mandeye_phc2sys_start # PTP clock using eth0
 mandeye_ptp4l_grandmaster_start # 
-```
-
-# SlavePPS
-
-Slave PPS is a serivce that will adjust system time using PPS signal from master PPS + NMEA.
-
-Disable NTP:
-```shell
-sudo systemctl stop systemd-timesyncd
-```
-
-Start service:
-```shell
-sudo systemctl enable mandeye_slave_pps.service
-sudo systemctl start mandeye_slave_pps.service
 ```
 
 # Libcamera
@@ -300,11 +243,6 @@ sudo systemctl enable mandeye_extra_gnss.service
 mandeye_extra_gnss_start
 ```
 
-Extra muRata UART IMU (experimental):
-```shell
-sudo systemctl enable mandeye_murata_uart_driver.service
-mandeye_murata_uart_imu_start
-```
 # Services
 List state of services:
 ```shell
