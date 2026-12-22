@@ -4,7 +4,7 @@ This is an open-hardware hand-held scanner, capable of collecting data for [HDMa
 
 This specific fork is for a Raspberry Pi 5 with a clean install of Bookworm. This is a WIP. 
 
-##Configure the Mid 360
+## Configure the Mid 360
 Using the Livox viewer in Windows, set the IP of the Mid 360 to:
 192.168.2.3
 255.255.255.0
