@@ -2,7 +2,7 @@
 
 This is an open-hardware hand-held scanner, capable of collecting data for [HDMapping](https://github.com/MapsHD/HDMapping).
 
-This specific fork is for a Raspberry Pi 5 with a clean install of Bookworm. This is a WIP. 
+This specific fork is for a Raspberry Pi 5 with a clean install of Bookworm. This is a Working WIP. 
 
 # Hardware documementation
 
@@ -164,8 +164,10 @@ You can set the SDK to use in two ways:
 
 # Installation and usage of the package
 To install the package, you need to copy it to the target device and install it with `dpkg`:
+You will have to find the name of the package and copy it into where it says debian_pkg_here.deb 
 ```bash
-sudo dpkg -i mandeye_controller-0.1.0-Linux.deb
+ls
+sudo dpkg -i debian_pkg_here.deb
 ```
 
 The package will be installed in `/opt/mandeye/` directory, the service will be added to `/usr/lib/systemd/system/`.
