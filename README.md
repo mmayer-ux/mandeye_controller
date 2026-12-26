@@ -14,6 +14,7 @@ Using the Livox viewer in Windows, set the IP of the Mid 360 to:
 ## Supported hardware
 This fork supports the following hardware:
 - Raspbery Pi 5
+- Livox Mid360 series
 
 # Software
 
