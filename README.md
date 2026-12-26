@@ -13,14 +13,7 @@ Using the Livox viewer in Windows, set the IP of the Mid 360 to:
 
 ## Supported hardware
 This fork supports the following hardware:
-- Raspbery Pi 5 without any special hardware (bunch of of-the-shelf components and 3D printed parts)
-
-## Video guide 
-Time-lapse video guide to build and configure the system.
-
-[Youtube video](https://youtu.be/BXBbuSJMFEo)
-
-> Note: the video will get outdated eventually, please refer to the manual.
+- Raspbery Pi 5
 
 # Software
 
@@ -38,22 +31,14 @@ sudo apt-get install build-essential cmake git rapidjson-dev debhelper build-ess
 
 ### Systems with network manager [Raspbian Bookworm]
 
+Use:
 ```bash
-sudo nmcli connection add type ethernet ifname eth0 con-name static-eth0 \
-  ipv4.addresses 192.168.2.2/24 \
-  ipv4.gateway 0.0.0.0 \
-  ipv4.method manual 
+sudo nmtui
 ```
+Set the IP address of eth0 to:
+192.168.2.2/24
+Gateway: 0.0.0.0
 
-verify with :
-```bash
-nmcli device show eth0
-```
-
-you can also use:
-```bash
-nmtui
-```
 ## Clone and build app
 
 Note that, target hardware is defined during compilation time using `-MANDEYE_HARDWARE_HEADER=mandeye-standard-rpi5.h` parameter.
@@ -130,10 +115,6 @@ Verify if usb mount works correclty:
 ```shell
 touch /media/usb/test
 ```
-```shell
-tail -f /var/log/syslog
-```
-
 
 # Installing software on target device
 
